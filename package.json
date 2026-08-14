@@ -1,5 +1,6 @@
 {
     "name": "line-numbers-extended",
+    "publisher": "mochaprod",
     "displayName": "line-numbers-extended",
     "description": "Line number related features",
     "version": "0.0.1",
@@ -14,6 +15,36 @@
     ],
     "main": "./dist/extension.js",
     "contributes": {
+        "commands": [
+            {
+                "command": "lineNumbersExtended.enable",
+                "title": "More Line Numbers: Enable"
+            },
+            {
+                "command": "lineNumbersExtended.disable",
+                "title": "More Line Numbers: Disable"
+            },
+            {
+                "command": "lineNumbersExtended.toggleAbsoluteLineNumbers",
+                "title": "More Line Numbers: Toggle Absolute Line Numbers"
+            },
+            {
+                "command": "lineNumbersExtended.toggleRelativeLineNumbers",
+                "title": "More Line Numbers: Toggle Relative Line Numbers"
+            }
+        ],
+        "menus": {
+            "commandPalette": [
+                {
+                    "command": "lineNumbersExtended.enable",
+                    "when": "!lineNumbersExtended.isEnabled"
+                },
+                {
+                    "command": "lineNumbersExtended.disable",
+                    "when": "lineNumbersExtended.isEnabled"
+                }
+            ]
+        },
         "configuration": {
             "title": "More Line Numbers",
             "properties": {
@@ -21,24 +52,28 @@
                     "type": "boolean",
                     "default": true,
                     "scope": "window",
+                    "order": 1,
                     "description": "Show end-of-line number annotations."
                 },
                 "lineNumbersExtended.showAbsoluteLineNumbers": {
                     "type": "boolean",
                     "default": true,
                     "scope": "window",
+                    "order": 2,
                     "description": "Show each line's absolute number."
                 },
                 "lineNumbersExtended.showRelativeLineNumbers": {
                     "type": "boolean",
                     "default": true,
                     "scope": "window",
+                    "order": 3,
                     "description": "Show each line's relative distance from the cursor."
                 },
                 "lineNumbersExtended.showLineNumbersOnEmptyLine": {
                     "type": "boolean",
                     "default": true,
                     "scope": "window",
+                    "order": 4,
                     "description": "Show line number annotations on empty lines."
                 }
             }
