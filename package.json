@@ -1,7 +1,7 @@
 {
-    "name": "line-numbers-extended",
+    "name": "more-line-numbers",
     "publisher": "mochaprod",
-    "displayName": "line-numbers-extended",
+    "displayName": "More Line Numbers",
     "description": "Line number related features",
     "version": "0.0.1",
     "engines": {
@@ -17,59 +17,59 @@
     "contributes": {
         "commands": [
             {
-                "command": "lineNumbersExtended.enable",
+                "command": "moreLineNumbers.enable",
                 "title": "More Line Numbers: Enable"
             },
             {
-                "command": "lineNumbersExtended.disable",
+                "command": "moreLineNumbers.disable",
                 "title": "More Line Numbers: Disable"
             },
             {
-                "command": "lineNumbersExtended.toggleAbsoluteLineNumbers",
+                "command": "moreLineNumbers.toggleAbsoluteLineNumbers",
                 "title": "More Line Numbers: Toggle Absolute Line Numbers"
             },
             {
-                "command": "lineNumbersExtended.toggleRelativeLineNumbers",
+                "command": "moreLineNumbers.toggleRelativeLineNumbers",
                 "title": "More Line Numbers: Toggle Relative Line Numbers"
             }
         ],
         "menus": {
             "commandPalette": [
                 {
-                    "command": "lineNumbersExtended.enable",
-                    "when": "!lineNumbersExtended.isEnabled"
+                    "command": "moreLineNumbers.enable",
+                    "when": "!moreLineNumbers.isEnabled"
                 },
                 {
-                    "command": "lineNumbersExtended.disable",
-                    "when": "lineNumbersExtended.isEnabled"
+                    "command": "moreLineNumbers.disable",
+                    "when": "moreLineNumbers.isEnabled"
                 }
             ]
         },
         "configuration": {
             "title": "More Line Numbers",
             "properties": {
-                "lineNumbersExtended.enabled": {
+                "moreLineNumbers.enabled": {
                     "type": "boolean",
                     "default": true,
                     "scope": "window",
                     "order": 1,
                     "description": "Show end-of-line number annotations."
                 },
-                "lineNumbersExtended.showAbsoluteLineNumbers": {
+                "moreLineNumbers.showAbsoluteLineNumbers": {
                     "type": "boolean",
                     "default": true,
                     "scope": "window",
                     "order": 2,
                     "description": "Show each line's absolute number."
                 },
-                "lineNumbersExtended.showRelativeLineNumbers": {
+                "moreLineNumbers.showRelativeLineNumbers": {
                     "type": "boolean",
                     "default": true,
                     "scope": "window",
                     "order": 3,
                     "description": "Show each line's relative distance from the cursor."
                 },
-                "lineNumbersExtended.showLineNumbersOnEmptyLine": {
+                "moreLineNumbers.showLineNumbersOnEmptyLine": {
                     "type": "boolean",
                     "default": true,
                     "scope": "window",

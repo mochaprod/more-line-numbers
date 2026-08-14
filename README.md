@@ -1,6 +1,6 @@
-# line-numbers-extended README
+# More Line Numbers README
 
-This is the README for your extension "line-numbers-extended". After writing up a brief description, we recommend including the following sections.
+This is the README for your extension "More Line Numbers". After writing up a brief description, we recommend including the following sections.
 
 ## Features
 

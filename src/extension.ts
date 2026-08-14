@@ -12,7 +12,7 @@ type ToggleableLineNumberSetting =
     | "showRelativeLineNumbers";
 
 function getLineNumberSettings(): LineNumberSettings {
-    const settings = vscode.workspace.getConfiguration("lineNumbersExtended");
+    const settings = vscode.workspace.getConfiguration("moreLineNumbers");
 
     return {
         enabled: settings.get("enabled", true),
@@ -30,14 +30,12 @@ function updateGlobalLineNumberSetting(
     value: boolean,
 ) {
     return vscode.workspace
-        .getConfiguration("lineNumbersExtended")
+        .getConfiguration("moreLineNumbers")
         .update(setting, value, vscode.ConfigurationTarget.Global);
 }
 
 function toggleGlobalLineNumberSetting(setting: ToggleableLineNumberSetting) {
-    const configuration = vscode.workspace.getConfiguration(
-        "lineNumbersExtended",
-    );
+    const configuration = vscode.workspace.getConfiguration("moreLineNumbers");
     const globalValue =
         configuration.inspect<boolean>(setting)?.globalValue ?? true;
 
@@ -131,25 +129,25 @@ export function activate(context: vscode.ExtensionContext) {
     function updateEnabledContext() {
         return vscode.commands.executeCommand(
             "setContext",
-            "lineNumbersExtended.isEnabled",
+            "moreLineNumbers.isEnabled",
             getLineNumberSettings().enabled,
         );
     }
 
     context.subscriptions.push(
         lineNumberDecorationType,
-        vscode.commands.registerCommand("lineNumbersExtended.enable", () => {
+        vscode.commands.registerCommand("moreLineNumbers.enable", () => {
             return updateGlobalLineNumberSetting("enabled", true);
         }),
-        vscode.commands.registerCommand("lineNumbersExtended.disable", () => {
+        vscode.commands.registerCommand("moreLineNumbers.disable", () => {
             return updateGlobalLineNumberSetting("enabled", false);
         }),
         vscode.commands.registerCommand(
-            "lineNumbersExtended.toggleAbsoluteLineNumbers",
+            "moreLineNumbers.toggleAbsoluteLineNumbers",
             () => toggleGlobalLineNumberSetting("showAbsoluteLineNumbers"),
         ),
         vscode.commands.registerCommand(
-            "lineNumbersExtended.toggleRelativeLineNumbers",
+            "moreLineNumbers.toggleRelativeLineNumbers",
             () => toggleGlobalLineNumberSetting("showRelativeLineNumbers"),
         ),
         vscode.window.onDidChangeActiveTextEditor(refreshLineNumberDecorations),
@@ -166,7 +164,7 @@ export function activate(context: vscode.ExtensionContext) {
             }
         }),
         vscode.workspace.onDidChangeConfiguration((event) => {
-            if (event.affectsConfiguration("lineNumbersExtended")) {
+            if (event.affectsConfiguration("moreLineNumbers")) {
                 void updateEnabledContext();
                 refreshLineNumberDecorations(vscode.window.activeTextEditor);
             }
