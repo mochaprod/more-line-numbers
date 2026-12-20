@@ -6,9 +6,9 @@ src/**
 .gitignore
 .yarnrc
 esbuild.js
-vsc-extension-quickstart.md
 **/tsconfig.json
-**/eslint.config.mjs
+biome.json
+.pnpm-store/**
 **/*.map
 **/*.ts
 **/.vscode-test.*
