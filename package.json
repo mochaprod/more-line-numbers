@@ -2,7 +2,11 @@
     "name": "more-line-numbers",
     "publisher": "mochaprod",
     "displayName": "More Line Numbers",
-    "description": "Line number related features",
+    "description": "Shows each line's absolute and relative line number at the end of the line.",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/mochaprod/more-line-numbers"
+    },
     "version": "0.0.1",
     "engines": {
         "vscode": "^1.125.0"
@@ -75,9 +79,37 @@
                     "scope": "window",
                     "order": 4,
                     "description": "Show line number annotations on empty lines."
+                },
+                "moreLineNumbers.separator": {
+                    "type": "string",
+                    "default": "  ",
+                    "scope": "window",
+                    "order": 5,
+                    "description": "Text placed between the absolute and relative line numbers."
+                },
+                "moreLineNumbers.opacity": {
+                    "type": "number",
+                    "default": 0.7,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "scope": "window",
+                    "order": 6,
+                    "markdownDescription": "Opacity of the annotations, from `0` (invisible) to `1` (opaque). Change their color with the `moreLineNumbers.foreground` theme color in `#workbench.colorCustomizations#`."
                 }
             }
-        }
+        },
+        "colors": [
+            {
+                "id": "moreLineNumbers.foreground",
+                "description": "Color of the end-of-line number annotations.",
+                "defaults": {
+                    "dark": "editorCodeLens.foreground",
+                    "light": "editorCodeLens.foreground",
+                    "highContrast": "editorCodeLens.foreground",
+                    "highContrastLight": "editorCodeLens.foreground"
+                }
+            }
+        ]
     },
     "scripts": {
         "vscode:prepublish": "pnpm run package",
@@ -90,8 +122,9 @@
         "watch-tests": "tsc -p . -w --outDir out",
         "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
         "check-types": "tsc --noEmit",
-        "lint": "eslint src",
-        "test": "vscode-test"
+        "lint": "biome check .",
+        "test": "vscode-test",
+        "format": "biome format --write ."
     },
     "devDependencies": {
         "@biomejs/biome": "2.5.8",
@@ -101,13 +134,7 @@
         "@vscode/test-cli": "^0.0.15",
         "@vscode/test-electron": "^3.0.0",
         "esbuild": "^0.28.1",
-        "eslint": "^10.5.0",
         "npm-run-all": "^4.1.5",
-        "typescript": "^6.0.3",
-        "typescript-eslint": "^8.61.1"
-    },
-    "overrides": {
-        "diff": "^8.0.4",
-        "serialize-javascript": "^7.0.6"
+        "typescript": "^6.0.3"
     }
 }

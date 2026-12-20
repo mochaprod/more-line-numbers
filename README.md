@@ -1,71 +1,56 @@
-# More Line Numbers README
+# More Line Numbers
 
-This is the README for your extension "More Line Numbers". After writing up a brief description, we recommend including the following sections.
+Shows each line's number at the end of the line, next to the code, in faint text:
 
-## Features
+- its **absolute** line number, and
+- its **relative** distance from the cursor (`-2`, `0`, `+3`), useful for jumps and motions that count lines.
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+```text
+function greet(name) {       12  -1
+    return `Hello ${name}`;  13  0
+}                            14  +1
+```
 
-For example if there is an image subfolder under your extension project workspace:
+Annotations follow the cursor in every visible editor, including split editors, and only the lines on screen are computed, so large files stay fast.
 
-\!\[feature X\]\(images/feature-x.png\)
+## Commands
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+| Command | What it does |
+| --- | --- |
+| More Line Numbers: Enable | Turns the annotations on. |
+| More Line Numbers: Disable | Turns the annotations off. |
+| More Line Numbers: Toggle Absolute Line Numbers | Shows or hides absolute numbers. |
+| More Line Numbers: Toggle Relative Line Numbers | Shows or hides relative numbers. |
 
-## Requirements
+The commands change your user settings, or your workspace settings when the workspace already sets that option, so they always take effect.
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+## Settings
 
-## Extension Settings
+| Setting | Default | Description |
+| --- | --- | --- |
+| `moreLineNumbers.enabled` | `true` | Show end-of-line number annotations. |
+| `moreLineNumbers.showAbsoluteLineNumbers` | `true` | Show each line's absolute number. |
+| `moreLineNumbers.showRelativeLineNumbers` | `true` | Show each line's distance from the cursor. |
+| `moreLineNumbers.showLineNumbersOnEmptyLine` | `true` | Show annotations on empty lines. |
+| `moreLineNumbers.separator` | two spaces | Text between the absolute and relative numbers. |
+| `moreLineNumbers.opacity` | `0.7` | Opacity of the annotations, from `0` to `1`. |
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+## Colors
 
-For example:
+The annotation color is the theme color `moreLineNumbers.foreground`, which defaults to the CodeLens color. To change it:
 
-This extension contributes the following settings:
+```jsonc
+"workbench.colorCustomizations": {
+    "moreLineNumbers.foreground": "#888888"
+}
+```
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+## Development
 
-## Known Issues
+```sh
+pnpm install
+pnpm run compile   # type-check, lint, build
+pnpm test          # runs the tests in a VS Code test host
+```
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+Linting and formatting use [Biome](https://biomejs.dev): `pnpm run lint` and `pnpm run format`.
