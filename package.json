@@ -7,7 +7,7 @@
         "type": "git",
         "url": "https://github.com/mochaprod/more-line-numbers"
     },
-    "version": "0.0.1",
+    "version": "0.1.0",
     "engines": {
         "vscode": "^1.125.0"
     },
